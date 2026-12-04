@@ -2,13 +2,13 @@
 chcp 65001 >nul
 setlocal enabledelayedexpansion
 
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo ======================================================
-echo    LEMINHTTS ADMIN - CONG CU DONG GOI APK
+echo    ADMIN LE MINH TTS - CONG CU DONG GOI APK
 echo ======================================================
 echo.
 
-:: Tim flutter
+:: Tim Flutter SDK
 set "FLUTTER_CMD=flutter"
 where flutter >nul 2>&1
 if %ERRORLEVEL% neq 0 (
@@ -26,7 +26,7 @@ for /f "tokens=2 delims=: " %%a in ('findstr /r "^version:" pubspec.yaml') do (
     set "FULL_VER=%%a"
 )
 
-:: Tach phan version truoc dau + (vi du: 1.0.2 tu 1.0.2+3)
+:: Tach phan version truoc dau + (vi du: 1.0.3 tu 1.0.3+4)
 for /f "tokens=1 delims=+" %%v in ("!FULL_VER!") do (
     set "APP_VER=%%v"
 )
@@ -45,22 +45,23 @@ if %ERRORLEVEL% neq 0 (
 
 set "SOURCE_APK=build\app\outputs\flutter-apk\app-release.apk"
 set "OUT_NAME=LeMinhTTS_Admin V!APP_VER!.apk"
+set "DIST_DIR=dist"
 set "DEST_DIR=..\LeMinhTTS_Filecaidat"
+
+if not exist "!DIST_DIR!" mkdir "!DIST_DIR!"
 
 echo.
 echo [*] Dang sao chep file APK kem version...
-copy /y "!SOURCE_APK!" "!OUT_NAME!" >nul
-copy /y "!SOURCE_APK!" "LeMinhTTS_Admin.apk" >nul
+copy /y "!SOURCE_APK!" "!DIST_DIR!\!OUT_NAME!" >nul
 
 if exist "!DEST_DIR!" (
     copy /y "!SOURCE_APK!" "!DEST_DIR!\!OUT_NAME!" >nul
-    copy /y "!SOURCE_APK!" "!DEST_DIR!\LeMinhTTS_Admin.apk" >nul
 )
 
 echo.
 echo ======================================================
 echo  THANH CONG! File APK da duoc tao:
-echo  - !OUT_NAME!
+echo  - !DIST_DIR!\!OUT_NAME!
 if exist "!DEST_DIR!" (
 echo  - !DEST_DIR!\!OUT_NAME!
 )

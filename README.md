@@ -1,16 +1,35 @@
-# leminhtts_admin
+# Admin Le Minh TTS
 
-A new Flutter project.
+Ứng dụng di động (Flutter) dành cho quản trị viên hệ thống **LeMinhTTS**, kết nối trực tiếp với Firebase Realtime Database để quản lý thiết bị, cấp phép bản quyền và theo dõi trạng thái hoạt động.
 
-## Getting Started
+## Cấu trúc thư mục
 
-This project is a starting point for a Flutter application.
+```text
+LeMinhTTS_Admin/
+├── assets/
+│   └── images/          # Logo và tài nguyên hình ảnh ứng dụng
+├── lib/
+│   ├── main.dart        # Điểm khởi chạy ứng dụng
+│   ├── models/          # Mô hình dữ liệu (DeviceModel)
+│   ├── screens/         # Các màn hình (Khóa PIN, Danh sách máy, Cài đặt)
+│   └── services/        # Dịch vụ Firebase & kiểm tra cập nhật
+├── scripts/
+│   └── build_apk.bat    # Script tự động build APK kèm số phiên bản
+├── test/                # Kiểm thử tự động
+├── android/             # Cấu hình Android
+├── ios/                 # Cấu hình iOS
+├── web/                 # Cấu hình Web
+├── windows/             # Cấu hình Windows
+├── pubspec.yaml         # Khai báo thư viện, assets và phiên bản
+└── README.md
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Đóng gói bản phát hành (APK)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Chạy script tự động:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bat
+scripts\build_apk.bat
+```
+
+File APK sau khi build sẽ được đặt gọn gàng tại `dist/LeMinhTTS_Admin V<version>.apk` và tự động sao chép sang `../LeMinhTTS_Filecaidat/`.
