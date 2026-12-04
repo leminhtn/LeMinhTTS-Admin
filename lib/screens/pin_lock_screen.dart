@@ -70,17 +70,13 @@ class _PinLockScreenState extends State<PinLockScreen> {
         child: Column(
           children: [
             const Spacer(),
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: const Color(0xFF1E293B),
-                shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xFF38BDF8), width: 2),
-              ),
-              child: const Icon(
-                Icons.shield_outlined,
-                size: 48,
-                color: Color(0xFF38BDF8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Image.asset(
+                'assets/images/logo.png',
+                width: 84,
+                height: 84,
+                fit: BoxFit.cover,
               ),
             ),
             const SizedBox(height: 24),

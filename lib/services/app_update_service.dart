@@ -22,8 +22,8 @@ class AppUpdateInfo {
 }
 
 class AppUpdateService {
-  static const String currentVersion = '1.0.2';
-  static const String githubRepo = 'leminhvdm-app/LeMinhTTS-Admin';
+  static const String currentVersion = '1.0.3';
+  static const String githubRepo = 'leminhtn/LeMinhTTS-Admin';
   final FirebaseService _firebaseService = FirebaseService();
 
   static List<int> _parseVersion(String ver) {
